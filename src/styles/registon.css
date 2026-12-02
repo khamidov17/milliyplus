@@ -1,0 +1,343 @@
+/*
+ * Registon — the signed-in app's palette and type (design: "Registon
+ * yo'nalishi"). Scoped to html.registon, which App.tsx sets only while a user
+ * is signed in, so the public landing and login pages keep their own look.
+ *
+ * Tailwind v4 utilities read their colour from CSS variables, so re-pointing
+ * the variables here restyles every brand-/gray-/success-/error-/warning-
+ * utility — and the raw palettes components use directly (emerald, rose,
+ * amber, blue…) — without touching the class names in the components.
+ *
+ *   Suvoq    #F2F5F7  background        Firuza  #0C9C94  correct, mastery
+ *   Lojuvard #13235B  headings, exam    Anor    #C62852  wrong
+ *   Kobalt   #2447E0  primary action    Za'faron #E8A317 flag, streak
+ */
+html.registon {
+  /* brand */
+  --color-brand-25: #F5F7FE;
+  --color-brand-50: #EDF1FE;
+  --color-brand-100: #DCE4FC;
+  --color-brand-200: #B9C8F9;
+  --color-brand-300: #8AA2F3;
+  --color-brand-400: #5A78EA;
+  --color-brand-500: #2447E0;
+  --color-brand-600: #1D3BC4;
+  --color-brand-700: #1733B0;
+  --color-brand-800: #13298C;
+  --color-brand-900: #13235B;
+  --color-brand-950: #0B1538;
+  --color-blue-50: #EDF1FE;
+  --color-blue-100: #DCE4FC;
+  --color-blue-200: #B9C8F9;
+  --color-blue-300: #8AA2F3;
+  --color-blue-400: #5A78EA;
+  --color-blue-500: #2447E0;
+  --color-blue-600: #1D3BC4;
+  --color-blue-700: #1733B0;
+  --color-blue-800: #13298C;
+  --color-blue-900: #13235B;
+  --color-blue-950: #0B1538;
+  --color-indigo-50: #EDF1FE;
+  --color-indigo-100: #DCE4FC;
+  --color-indigo-200: #B9C8F9;
+  --color-indigo-300: #8AA2F3;
+  --color-indigo-400: #5A78EA;
+  --color-indigo-500: #2447E0;
+  --color-indigo-600: #1D3BC4;
+  --color-indigo-700: #1733B0;
+  --color-indigo-800: #13298C;
+  --color-indigo-900: #13235B;
+  --color-indigo-950: #0B1538;
+  --color-violet-50: #EDF1FE;
+  --color-violet-100: #DCE4FC;
+  --color-violet-200: #B9C8F9;
+  --color-violet-300: #8AA2F3;
+  --color-violet-400: #5A78EA;
+  --color-violet-500: #2447E0;
+  --color-violet-600: #1D3BC4;
+  --color-violet-700: #1733B0;
+  --color-violet-800: #13298C;
+  --color-violet-900: #13235B;
+  --color-violet-950: #0B1538;
+  --color-purple-50: #EDF1FE;
+  --color-purple-100: #DCE4FC;
+  --color-purple-200: #B9C8F9;
+  --color-purple-300: #8AA2F3;
+  --color-purple-400: #5A78EA;
+  --color-purple-500: #2447E0;
+  --color-purple-600: #1D3BC4;
+  --color-purple-700: #1733B0;
+  --color-purple-800: #13298C;
+  --color-purple-900: #13235B;
+  --color-purple-950: #0B1538;
+  /* gray */
+  --color-gray-25: #F8FAFB;
+  --color-gray-50: #F2F5F7;
+  --color-gray-100: #EEF2F6;
+  --color-gray-200: #DDE3EA;
+  --color-gray-300: #C9D2DD;
+  --color-gray-400: #9AA4B8;
+  --color-gray-500: #56607A;
+  --color-gray-600: #454E66;
+  --color-gray-700: #343C52;
+  --color-gray-800: #232C45;
+  --color-gray-900: #16213F;
+  --color-gray-950: #0E1530;
+  --color-slate-50: #F2F5F7;
+  --color-slate-100: #EEF2F6;
+  --color-slate-200: #DDE3EA;
+  --color-slate-300: #C9D2DD;
+  --color-slate-400: #9AA4B8;
+  --color-slate-500: #56607A;
+  --color-slate-600: #454E66;
+  --color-slate-700: #343C52;
+  --color-slate-800: #232C45;
+  --color-slate-900: #16213F;
+  --color-slate-950: #0E1530;
+  --color-zinc-50: #F2F5F7;
+  --color-zinc-100: #EEF2F6;
+  --color-zinc-200: #DDE3EA;
+  --color-zinc-300: #C9D2DD;
+  --color-zinc-400: #9AA4B8;
+  --color-zinc-500: #56607A;
+  --color-zinc-600: #454E66;
+  --color-zinc-700: #343C52;
+  --color-zinc-800: #232C45;
+  --color-zinc-900: #16213F;
+  --color-zinc-950: #0E1530;
+  --color-neutral-50: #F2F5F7;
+  --color-neutral-100: #EEF2F6;
+  --color-neutral-200: #DDE3EA;
+  --color-neutral-300: #C9D2DD;
+  --color-neutral-400: #9AA4B8;
+  --color-neutral-500: #56607A;
+  --color-neutral-600: #454E66;
+  --color-neutral-700: #343C52;
+  --color-neutral-800: #232C45;
+  --color-neutral-900: #16213F;
+  --color-neutral-950: #0E1530;
+  --color-stone-50: #F2F5F7;
+  --color-stone-100: #EEF2F6;
+  --color-stone-200: #DDE3EA;
+  --color-stone-300: #C9D2DD;
+  --color-stone-400: #9AA4B8;
+  --color-stone-500: #56607A;
+  --color-stone-600: #454E66;
+  --color-stone-700: #343C52;
+  --color-stone-800: #232C45;
+  --color-stone-900: #16213F;
+  --color-stone-950: #0E1530;
+  /* success */
+  --color-success-25: #F2FAF9;
+  --color-success-50: #E4F5F3;
+  --color-success-100: #BFE6E3;
+  --color-success-200: #95D6D1;
+  --color-success-300: #5CC3BC;
+  --color-success-400: #2FAEA6;
+  --color-success-500: #0C9C94;
+  --color-success-600: #0A857E;
+  --color-success-700: #086B66;
+  --color-success-800: #07554F;
+  --color-success-900: #064440;
+  --color-success-950: #032A28;
+  --color-emerald-50: #E4F5F3;
+  --color-emerald-100: #BFE6E3;
+  --color-emerald-200: #95D6D1;
+  --color-emerald-300: #5CC3BC;
+  --color-emerald-400: #2FAEA6;
+  --color-emerald-500: #0C9C94;
+  --color-emerald-600: #0A857E;
+  --color-emerald-700: #086B66;
+  --color-emerald-800: #07554F;
+  --color-emerald-900: #064440;
+  --color-emerald-950: #032A28;
+  --color-green-50: #E4F5F3;
+  --color-green-100: #BFE6E3;
+  --color-green-200: #95D6D1;
+  --color-green-300: #5CC3BC;
+  --color-green-400: #2FAEA6;
+  --color-green-500: #0C9C94;
+  --color-green-600: #0A857E;
+  --color-green-700: #086B66;
+  --color-green-800: #07554F;
+  --color-green-900: #064440;
+  --color-green-950: #032A28;
+  --color-teal-50: #E4F5F3;
+  --color-teal-100: #BFE6E3;
+  --color-teal-200: #95D6D1;
+  --color-teal-300: #5CC3BC;
+  --color-teal-400: #2FAEA6;
+  --color-teal-500: #0C9C94;
+  --color-teal-600: #0A857E;
+  --color-teal-700: #086B66;
+  --color-teal-800: #07554F;
+  --color-teal-900: #064440;
+  --color-teal-950: #032A28;
+  --color-cyan-50: #E4F5F3;
+  --color-cyan-100: #BFE6E3;
+  --color-cyan-200: #95D6D1;
+  --color-cyan-300: #5CC3BC;
+  --color-cyan-400: #2FAEA6;
+  --color-cyan-500: #0C9C94;
+  --color-cyan-600: #0A857E;
+  --color-cyan-700: #086B66;
+  --color-cyan-800: #07554F;
+  --color-cyan-900: #064440;
+  --color-cyan-950: #032A28;
+  /* error */
+  --color-error-25: #FEF6F8;
+  --color-error-50: #FCEAEF;
+  --color-error-100: #F7D3DD;
+  --color-error-200: #F0AABC;
+  --color-error-300: #E57B96;
+  --color-error-400: #D64E72;
+  --color-error-500: #C62852;
+  --color-error-600: #A92046;
+  --color-error-700: #8A1A3A;
+  --color-error-800: #6D152E;
+  --color-error-900: #561125;
+  --color-error-950: #360A17;
+  --color-rose-50: #FCEAEF;
+  --color-rose-100: #F7D3DD;
+  --color-rose-200: #F0AABC;
+  --color-rose-300: #E57B96;
+  --color-rose-400: #D64E72;
+  --color-rose-500: #C62852;
+  --color-rose-600: #A92046;
+  --color-rose-700: #8A1A3A;
+  --color-rose-800: #6D152E;
+  --color-rose-900: #561125;
+  --color-rose-950: #360A17;
+  --color-red-50: #FCEAEF;
+  --color-red-100: #F7D3DD;
+  --color-red-200: #F0AABC;
+  --color-red-300: #E57B96;
+  --color-red-400: #D64E72;
+  --color-red-500: #C62852;
+  --color-red-600: #A92046;
+  --color-red-700: #8A1A3A;
+  --color-red-800: #6D152E;
+  --color-red-900: #561125;
+  --color-red-950: #360A17;
+  --color-pink-50: #FCEAEF;
+  --color-pink-100: #F7D3DD;
+  --color-pink-200: #F0AABC;
+  --color-pink-300: #E57B96;
+  --color-pink-400: #D64E72;
+  --color-pink-500: #C62852;
+  --color-pink-600: #A92046;
+  --color-pink-700: #8A1A3A;
+  --color-pink-800: #6D152E;
+  --color-pink-900: #561125;
+  --color-pink-950: #360A17;
+  /* warning */
+  --color-warning-25: #FFFBF2;
+  --color-warning-50: #FEF5E1;
+  --color-warning-100: #FCE9BE;
+  --color-warning-200: #F8D78A;
+  --color-warning-300: #F2C255;
+  --color-warning-400: #EDB12F;
+  --color-warning-500: #E8A317;
+  --color-warning-600: #C98A0E;
+  --color-warning-700: #A06C0B;
+  --color-warning-800: #7C530B;
+  --color-warning-900: #5F400C;
+  --color-warning-950: #3A2605;
+  --color-amber-50: #FEF5E1;
+  --color-amber-100: #FCE9BE;
+  --color-amber-200: #F8D78A;
+  --color-amber-300: #F2C255;
+  --color-amber-400: #EDB12F;
+  --color-amber-500: #E8A317;
+  --color-amber-600: #C98A0E;
+  --color-amber-700: #A06C0B;
+  --color-amber-800: #7C530B;
+  --color-amber-900: #5F400C;
+  --color-amber-950: #3A2605;
+  --color-yellow-50: #FEF5E1;
+  --color-yellow-100: #FCE9BE;
+  --color-yellow-200: #F8D78A;
+  --color-yellow-300: #F2C255;
+  --color-yellow-400: #EDB12F;
+  --color-yellow-500: #E8A317;
+  --color-yellow-600: #C98A0E;
+  --color-yellow-700: #A06C0B;
+  --color-yellow-800: #7C530B;
+  --color-yellow-900: #5F400C;
+  --color-yellow-950: #3A2605;
+  --color-orange-50: #FEF5E1;
+  --color-orange-100: #FCE9BE;
+  --color-orange-200: #F8D78A;
+  --color-orange-300: #F2C255;
+  --color-orange-400: #EDB12F;
+  --color-orange-500: #E8A317;
+  --color-orange-600: #C98A0E;
+  --color-orange-700: #A06C0B;
+  --color-orange-800: #7C530B;
+  --color-orange-900: #5F400C;
+  --color-orange-950: #3A2605;
+  --color-gray-dark: #1A2340;
+  --color-black: #16213F;
+  --font-outfit: 'Golos Text', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html.registon body {
+  background-color: #F2F5F7;
+  color: #16213F;
+}
+html.registon.dark body {
+  background-color: var(--color-gray-950);
+  color: var(--color-gray-100);
+}
+
+/* Unbounded is for headings, grades and big numbers only. */
+html.registon h1,
+html.registon h2,
+html.registon .font-display {
+  font-family: 'Unbounded', 'Golos Text', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/*
+ * Neumorphism ("soft UI") layer on top of Registon.
+ *
+ * Surfaces share the page colour and read as moulded out of it: a light
+ * shadow top-left and a dark one bottom-right raise an element, the same pair
+ * inset presses it in. Colour is kept where it carries meaning (primary
+ * actions, correct/wrong, grades); shadows alone never have to signal an
+ * action or a state.
+ *
+ * Light theme only: under html.dark every shadow token collapses to none and
+ * components fall back to their dark: surface + border classes.
+ *
+ * --neu-depth scales every shadow; lists with many repeated items use the
+ * -sm variants so long pages stay smooth on low-end phones.
+ */
+html.registon {
+  --neu-bg: #E6EBF1;
+  --neu-dark: #C3CCD7;
+  --neu-light: #FFFFFF;
+  --neu-depth: 1;
+  --neu-raised: calc(10px * var(--neu-depth)) calc(10px * var(--neu-depth)) calc(22px * var(--neu-depth)) var(--neu-dark),
+    calc(-10px * var(--neu-depth)) calc(-10px * var(--neu-depth)) calc(22px * var(--neu-depth)) var(--neu-light);
+  --neu-raised-sm: calc(5px * var(--neu-depth)) calc(5px * var(--neu-depth)) calc(10px * var(--neu-depth)) var(--neu-dark),
+    calc(-5px * var(--neu-depth)) calc(-5px * var(--neu-depth)) calc(10px * var(--neu-depth)) var(--neu-light);
+  --neu-inset: inset calc(7px * var(--neu-depth)) calc(7px * var(--neu-depth)) calc(14px * var(--neu-depth)) var(--neu-dark),
+    inset calc(-7px * var(--neu-depth)) calc(-7px * var(--neu-depth)) calc(14px * var(--neu-depth)) var(--neu-light);
+  --neu-inset-sm: inset calc(3px * var(--neu-depth)) calc(3px * var(--neu-depth)) calc(6px * var(--neu-depth)) var(--neu-dark),
+    inset calc(-3px * var(--neu-depth)) calc(-3px * var(--neu-depth)) calc(6px * var(--neu-depth)) var(--neu-light);
+  /* Coloured primary buttons: a tinted drop plus the usual light lift. */
+  --neu-primary: calc(8px * var(--neu-depth)) calc(8px * var(--neu-depth)) calc(18px * var(--neu-depth)) rgba(36, 71, 224, 0.32),
+    calc(-6px * var(--neu-depth)) calc(-6px * var(--neu-depth)) calc(14px * var(--neu-depth)) var(--neu-light);
+}
+html.registon:not(.dark) body {
+  background-color: var(--neu-bg);
+}
+html.registon.dark {
+  --neu-bg: var(--color-gray-900);
+  --neu-raised: none;
+  --neu-raised-sm: none;
+  --neu-inset: none;
+  --neu-inset-sm: none;
+  --neu-primary: none;
+}

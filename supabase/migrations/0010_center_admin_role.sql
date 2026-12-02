@@ -1,0 +1,12 @@
+-- ============================================================================
+-- 0010_center_admin_role.sql
+-- New role for center-scoped team management (invite/promote/demote/revoke
+-- teachers, see every group/question/mock in the center regardless of who
+-- authored it) distinct from the platform-level `superadmin` (you) — a
+-- center_admin never gets the two cross-tenant routes (GET/POST
+-- /api/b2b/centers), only requireRole('superadmin') does. Added as its own
+-- statement per the enum-extension pattern already used for subject_id in
+-- 0006_add_new_subjects.sql (Postgres forbids combining an enum ADD VALUE
+-- with dependent usage in the same transaction).
+-- ============================================================================
+alter type user_role add value 'center_admin';

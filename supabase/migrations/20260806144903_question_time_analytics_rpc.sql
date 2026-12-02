@@ -1,0 +1,8 @@
+-- Version marker only (history repair, 2026-09-26).
+--
+-- Production recorded this migration as version 20260806144903. Its SQL lives in
+-- 0042_question_time_analytics_rpc.sql, whose numeric version 0042 is shared with another local file, so
+-- only one of the pair could take that version in the remote history. The
+-- other pair member owns 0042; this file keeps version 20260806144903 present
+-- locally so `supabase db push` sees remote and local in agreement.
+-- Intentionally empty: the SQL must not run twice.

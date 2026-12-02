@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+# server bundles built by esbuild (see package.json "build") — kept out of
+# dist/ on purpose, that directory is Vercel's public outputDirectory
+dist-server/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.gstack/
+.cache/
+.vercel
+output/
+supabase/.temp/
+
+# Transient QA artefacts (may contain session tokens)
+.qa-*.tmp
+.qa-*.tmp.mjs

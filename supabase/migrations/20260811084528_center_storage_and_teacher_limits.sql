@@ -1,0 +1,8 @@
+-- Version marker only (history repair, 2026-09-26).
+--
+-- Production recorded this migration as version 20260811084528. Its SQL lives in
+-- 0039_center_storage_and_teacher_limits.sql, whose numeric version 0039 is shared with another local file, so
+-- only one of the pair could take that version in the remote history. The
+-- other pair member owns 0039; this file keeps version 20260811084528 present
+-- locally so `supabase db push` sees remote and local in agreement.
+-- Intentionally empty: the SQL must not run twice.

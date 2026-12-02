@@ -1,0 +1,8 @@
+-- Version marker only (history repair, 2026-09-26).
+--
+-- Production recorded this migration as version 20260806142749. Its SQL lives in
+-- 0041_tier_overage_tracking.sql, whose numeric version 0041 is shared with another local file, so
+-- only one of the pair could take that version in the remote history. The
+-- other pair member owns 0041; this file keeps version 20260806142749 present
+-- locally so `supabase db push` sees remote and local in agreement.
+-- Intentionally empty: the SQL must not run twice.
